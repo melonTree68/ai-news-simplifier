@@ -1,0 +1,4 @@
+interface:
+  display_name: "Runtime Jekyll Formatting"
+  short_description: "Format articles as Chirpy Jekyll posts"
+  default_prompt: "Use $runtime-jekyll-formatting to format and write a prepared article as a Chirpy-compatible Jekyll post."
