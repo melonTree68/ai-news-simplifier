@@ -1,6 +1,6 @@
 ---
 name: runtime-jekyll-formatting
-description: Format already-prepared article content and metadata into a Jekyll Chirpy-compatible post. Use during runtime after a separate conversion skill has produced the readable article body, title, description, categories, tags, source URL, publication date, and any explicitly retained media; this skill normalizes front matter, Chirpy-specific Markdown extensions, filenames, Liquid handling, and writes the finished post into `_posts`.
+description: Format already-prepared article content and metadata into a Jekyll Chirpy-compatible post. Use during runtime after a separate conversion skill has produced the readable article body, title, description, categories, tags, source URL, sharer, publication date, and any explicitly retained media; this skill normalizes front matter, Chirpy-specific Markdown extensions, filenames, Liquid handling, and writes the finished post into `_posts`.
 ---
 
 # Runtime Jekyll Formatting
@@ -35,15 +35,7 @@ Create exactly one Markdown post in `_posts`, unless explicitly instructed other
 - Build the slug from the title as English ASCII kebab-case. Translate or transliterate only for the slug; do not alter the title or body language.
 - If the filename already exists, append `-2`, then `-3`, and continue until the filename is free.
 - Front matter `date`: use the original article publication timestamp with timezone. If unavailable, use the current `Asia/Shanghai` timestamp.
-- Required front matter fields: `title`, `date`, `description`, `categories`, `tags`, `source_url`.
-- Body: include a readable source link near the end, typically:
-
-  ```markdown
-  ---
-
-  Source: [Original article](https://example.com/article)
-  ```
-
+- Required front matter fields: `title`, `date`, `description`, `categories`, `tags`, `source_url`, `sharer`.
 - On success, report only the absolute path of the created post.
 
 ## Front matter rules
@@ -58,6 +50,7 @@ description: "One concise description."
 categories: [AI, News]
 tags: [openai, inference, regulation]
 source_url: "https://example.com/article"
+sharer: "Person or channel that shared the news"
 render_with_liquid: false
 ---
 ```
@@ -151,7 +144,6 @@ Before creating the file, verify:
 
 - The post has valid front matter with all required fields.
 - The filename is unique under `_posts`.
-- The body has a source link.
 - Categories and tags are normalized.
 - Liquid is disabled unless a real Chirpy Liquid include is required.
 - Optional Chirpy feature flags match the body content.
