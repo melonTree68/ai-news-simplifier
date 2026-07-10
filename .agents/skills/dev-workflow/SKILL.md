@@ -49,6 +49,7 @@ The conversion and formatting runtime skills are logically decoupled, even if th
 - Keep code, skills, CLI text, and UI-facing implementation strings in English unless a user-facing product requirement says otherwise.
 - Communicate with the user in Chinese.
 - When committing, use Conventional Commits and split commits by purpose.
+- Treat runtime skill changes made during development as product development work, not documentation-only work. Use `feat`, `fix`, `chore`, or another appropriate type based on the runtime behavior being changed. Reserve `docs` for dev skill changes or documentation-only updates that do not change runtime agent behavior.
 - Do not create or work on a `codex/`-prefixed branch.
 
 ## Current design assumptions
