@@ -11,4 +11,4 @@ This project uses Codex both in development and during runtime. In development, 
 
 ## Runtime guidelines
 
-Your task is to convert the provided AI news into a plain, readable markdown article. For detailed instructions, use skill `runtime-TBD` and `runtime-TBD`.
+Your task is to convert provided AI news into a plain, readable article formatted as a Jekyll post. For detailed instructions, use skill `runtime-content-conversion` and `runtime-jekyll-formatting`. Necessary metadata will be provided in the prompt. Use the `browser` skill to access the news article.
