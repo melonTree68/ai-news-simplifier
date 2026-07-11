@@ -65,7 +65,7 @@ For necessary external resources (e.g., images, audio, and video), download them
 
 Add a `Links` or `相关链接` section at the end of the article.
 
-Format (English):
+Template (English):
 
 ```markdown
 ### Links
@@ -81,7 +81,7 @@ Format (English):
   - [Website](https://example.com/project/website): https://example.com/project/website
 ```
 
-Format (Chinese):
+Template (Chinese):
 
 ```markdown
 ### 相关链接
