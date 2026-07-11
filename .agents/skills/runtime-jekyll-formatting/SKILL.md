@@ -1,21 +1,19 @@
 ---
 name: runtime-jekyll-formatting
-description: Format already-prepared article content and metadata into a Jekyll Chirpy-compatible post. Use during runtime after a separate conversion skill has produced the readable article body, title, description, categories, tags, source URL, sharer, publication date, and any explicitly retained media; this skill normalizes front matter, Chirpy-specific Markdown extensions, filenames, Liquid handling, and writes the finished post into `_posts`.
+description: Format article content and metadata decided during the conversion stage of the same runtime task into a Jekyll Chirpy-compatible post. Use to normalize final front matter, Chirpy-specific Markdown extensions, filenames, retained media paths, and Liquid handling, then write the finished post into `_posts`.
 ---
 
 # Runtime Jekyll Formatting
 
 ## Scope
 
-Use this skill only for the formatting stage. Assume another runtime skill has already decided the article content, title, description, categories, tags, and language. Do not translate, summarize further, or reinterpret the article except where formatting requires a small mechanical adjustment.
+Use this skill only for the formatting stage within the same runtime task that performs content conversion. Work with the article content, title, description, categories, tags, language, and retained media already decided in that task. Do not translate, summarize further, or reinterpret the article except where formatting requires a small mechanical adjustment.
 
 The expected runtime order inside a single Codex invocation is:
 
-1. The conversion skill prepares a plain readable article and semantic metadata.
-2. This skill validates, normalizes, and encodes that result as a Chirpy-compatible Jekyll post.
+1. The conversion skill determines the plain readable article and semantic metadata.
+2. This skill validates, normalizes, and encodes them as a Chirpy-compatible Jekyll post.
 3. The agent writes the final file directly under `_posts`.
-
-If the prepared article is missing required information and no safe fallback exists, do not write a partial post.
 
 ## Chirpy references
 
@@ -31,10 +29,10 @@ Read them when applying a Chirpy feature that is not already familiar or when ch
 Create exactly one Markdown post in `_posts`, unless explicitly instructed otherwise.
 
 - Filename: `_posts/YYYY-MM-DD-english-ascii-kebab-slug.md`.
-- Use the conversion date in the filename prefix.
+- Use the runtime processing date in `Asia/Shanghai` for the filename prefix, regardless of the original article publication date.
 - Build the slug from the title as English ASCII kebab-case. Translate or transliterate only for the slug; do not alter the title or body language.
-- If the filename already exists, append `-2`, then `-3`, and continue until the filename is free.
-- Front matter `date`: use the original article publication timestamp with timezone. If unavailable, use the current `Asia/Shanghai` timestamp.
+- If the filename already exists, append `-2`, then `-3`, and continue until the filename is free. When the article has retained local media, also require the corresponding media directory name to be free before selecting the suffix.
+- Front matter `date`: convert the original article publication timestamp to UTC+8. If unavailable, use the current `Asia/Shanghai` timestamp.
 - Required front matter fields: `title`, `date`, `description`, `categories`, `tags`, `source_url`, `sharer`.
 - On success, report only the absolute path of the created post.
 
@@ -58,8 +56,8 @@ render_with_liquid: false
 Normalize fields mechanically:
 
 - Quote strings when punctuation, colons, brackets, hash signs, or non-trivial escaping could confuse YAML.
-- Keep `categories` to one or two entries. Use title case or stable project taxonomy labels.
-- Normalize `tags` to lowercase ASCII-friendly slugs where possible; deduplicate; keep them short.
+- Keep `categories` to one or two entries. Preserve an existing project taxonomy label unchanged; use title case for a new category or subcategory.
+- Normalize every tag to a lowercase ASCII-friendly slug; deduplicate; keep them short.
 - Preserve the conversion skill's semantic choices. Only fix casing, duplicates, invalid YAML, and Chirpy constraints.
 - Add optional fields only when needed by the content:
   - `math: true` for MathJax equations.
@@ -109,7 +107,13 @@ title: Example
 
 ### Images and media
 
-Use only resources already provided by the conversion stage or already present in the project. Do not download, invent, or guess media assets.
+Use only resources retained during the conversion stage or already present in the project. Do not download, invent, or choose additional media assets.
+
+For retained local media under `assets/posts/<post-name>/{images,audio,video}`:
+
+1. Determine the final unique post slug, including any `-2`, `-3`, or later collision suffix.
+2. Rename the temporary `<post-name>` directory to `assets/posts/<final-slug>`.
+3. Rewrite every affected local media reference in the article to the renamed directory before writing the post.
 
 - Add dimensions when known to reduce layout shift:
 
@@ -144,6 +148,7 @@ Before creating the file, verify:
 
 - The post has valid front matter with all required fields.
 - The filename is unique under `_posts`.
+- Any retained-media directory uses the final unique post slug, and every affected local reference points to the renamed location.
 - Categories and tags are normalized.
 - Liquid is disabled unless a real Chirpy Liquid include is required.
 - Optional Chirpy feature flags match the body content.

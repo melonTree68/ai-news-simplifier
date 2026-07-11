@@ -111,10 +111,9 @@ Include at least the following front matter fields.
 - `date`: Use the publication date of the input news article in UTC+8.
 - `description`: Summarize or describe the news in no more than several sentences.
 - `categories`:
-  - Use title case.
-  - Propose the category (and subcategory, if applicable) first independently of existing ones. Existing categories and subcategories are provided in the prompt. If your proposed category (and/or subcategory) is semantically identical to an existing one, use the existing one for consistency and simplicity.
+  - Propose the category (and subcategory, if applicable) first independently of existing ones. Existing categories and subcategories are provided in the prompt. If your proposed category (and/or subcategory) is semantically identical to an existing one, use the existing label unchanged for consistency and simplicity. Otherwise, use title case for a new category or subcategory.
 - `tags`:
   - Use lowercase ASCII-friendly slugs.
-  - Propose the tags first independently of existing ones. Existing tags are provided in the prompt. If your proposed tags are semantically identical to existing ones, use the existing ones for consistency and simplicity.
+  - Propose the tags first independently of existing ones. Existing tags are provided in the prompt. If your proposed tags are semantically identical to compliant existing ones, use the existing ones for consistency and simplicity. Otherwise, normalize them to lowercase ASCII-friendly slugs.
 - `source_url`: URL of the original news article; provided in the prompt
 - `sharer`: the person who shared the news with me; use `unknown` if not explicitly provided in the prompt

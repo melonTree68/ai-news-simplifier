@@ -22,8 +22,8 @@ The tool accepts a link to an AI news article and produces a plain, readable Mar
 1. The user enters an AI news article URL in the local Web UI or CLI.
 2. The CLI performs the article acquisition and invokes Codex non-interactively exactly once per article.
 3. Within that single run/task, the Codex prompt composes independent runtime skills:
-   - a content conversion skill that prepares the plain readable article body and semantic metadata;
-   - a Jekyll formatting skill that turns the prepared result into a Chirpy-compatible post.
+   - a content conversion skill that decides the plain readable article body and semantic metadata;
+   - a Jekyll formatting skill that encodes those decisions as a Chirpy-compatible post.
 4. The runtime agent handles the transition between conversion and formatting itself. Do not prescribe or persist a particular intermediate-product form between the stages.
 5. The runtime output is written into the local Jekyll/Chirpy website, normally under `_posts`.
 6. The Web UI shows generated articles and aggregate statistics.
@@ -34,7 +34,7 @@ Keep these responsibilities separated:
 
 - Acquisition: fetch or receive the original article URL and source content.
 - Conversion: simplify the article into a plain readable version; choose title, description, categories, tags, and other semantic metadata.
-- Formatting: encode already-prepared content and metadata as a valid Jekyll/Chirpy post.
+- Formatting: encode the content and metadata decisions from the same runtime task as a valid Jekyll/Chirpy post.
 - Storage: persist posts and any indexing/statistics data needed by the UI.
 - Web UI: provide local input, review, browsing, and statistics views.
 - Statistics: compute frequent topics, keywords, tags, categories, sources, and related summaries from generated articles and stored metadata.
