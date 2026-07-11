@@ -20,12 +20,13 @@ The tool accepts a link to an AI news article and produces a plain, readable Mar
 ## Core workflow
 
 1. The user enters an AI news article URL in the local Web UI or CLI.
-2. The CLI performs the article acquisition and invokes Codex non-interactively.
-3. The Codex prompt composes independent runtime skills:
+2. The CLI performs the article acquisition and invokes Codex non-interactively exactly once per article.
+3. Within that single run/task, the Codex prompt composes independent runtime skills:
    - a content conversion skill that prepares the plain readable article body and semantic metadata;
    - a Jekyll formatting skill that turns the prepared result into a Chirpy-compatible post.
-4. The runtime output is written into the local Jekyll/Chirpy website, normally under `_posts`.
-5. The Web UI shows generated articles and aggregate statistics.
+4. The runtime agent handles the transition between conversion and formatting itself. Do not prescribe or persist a particular intermediate-product form between the stages.
+5. The runtime output is written into the local Jekyll/Chirpy website, normally under `_posts`.
+6. The Web UI shows generated articles and aggregate statistics.
 
 ## Module boundaries
 
