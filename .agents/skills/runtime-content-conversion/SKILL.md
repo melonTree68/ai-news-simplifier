@@ -1,0 +1,120 @@
+---
+name: runtime-content-conversion
+description: Convert and rewrite AI news articles and accompanying metadata into plain, readable content focused on technical substance. Use during runtime when a prompt provides a news article and metadata that must be simplified before Jekyll/Chirpy formatting.
+---
+
+# Conversion Instructions
+
+Use the language specified in the prompt for the article. `en` stands for English and `cn` for (Simplified) Chinese.
+
+## Main body
+
+### Contents conversion
+
+Core idea: The converted news article should be plain and readable. Focus on technical contents.
+
+- Avoid exclamatory phrasing and excessive exclamation marks.
+- Avoid absolute claims such as "全球首个""地表最强""彻底""全部".
+- Avoid repeatedly using superlatives without sufficient qualification.
+- Avoid war, violence, conquest, or winner-versus-loser metaphors.
+- Avoid framing routine product releases as historic turning points.
+- Avoid manufacturing urgency with wording such as "刚刚""终于""一口气".
+- Avoid fear- or awe-inducing descriptions such as "恐怖""后背发凉""疯狂".
+- Avoid exaggerated anthropomorphism and dramatic storytelling.
+- Avoid colloquial hype terms such as "杀疯了""屠榜""王牌""神器".
+- Avoid presenting benchmark differences as crushing or total victories.
+- Avoid sweeping conclusions based on a single ranking or selected metric.
+- Avoid promotional claims disguised as neutral reporting.
+- Avoid clickbait questions, cliffhangers, and deliberately fragmented sentences.
+- Avoid overusing "真正""首次""历史性" to inflate significance.
+- Avoid nationalist or identity-based triumphalism when it is irrelevant to the technical facts.
+
+Typical counterexamples:
+
+- AI 圈大地震/大海啸
+- 奥特曼 (Sam Altman) 瘫坐在地
+- 全体程序员被判死刑
+- 杀疯了 / 杀出重围 / 一口气打穿
+- 干翻对手 / 碾压整条产品线
+- 屠榜 / 霸榜
+- 掀翻 Grok / 抢走王座 / 新王登场
+- 全球首个 / 国内首个 / 地表最强
+- 超级应用 / 亮王牌 / 杀手锏
+- 开胃菜 / 正菜上桌
+- 产能炸了 / 快撑爆了
+- 天堑鸿沟 / 最难的拼图 / 硬骨头
+- 覆盖面堪称恐怖 / 资本疯狂
+- 最扎心的悖论 / 让人后背发凉
+- 全军覆没 / 考了个底朝天
+- 竞赛的终点线正在消失
+- 国产算力半壁江山 / 历史性窗口已经打开
+
+Feel free to
+
+- delete parts that are irrelevant to the technical contents (e.g., promotion-purposed sentences and paragraphs, and decoration-purposed images);
+- reorder the article's narrative structure to make the core useful technical thread prominent and clear.
+- reformat the article for Markdown.
+
+You can rewrite the article instead of merely converting it to Markdown.
+
+### External resources
+
+For necessary external resources (e.g., images, audio, and video), download them to local directories `assets/posts/<post-name>/{images,audio,video}` and reference them in the Markdown file. The `<post-name>` field here is just a temporary placeholder and will be normalized in Jekyll formatting stage.
+
+### Links section
+
+Add a `Links` or `相关链接` section at the end of the article.
+
+Format (English):
+
+```markdown
+### Links
+
+- [Original article](https://example.com/article): https://example.com/article
+- Relevant paper: Name of the relevant paper
+  - Venue: VENUE, year
+  - [arXiv](https://arxiv.org/abs/arxivid): https://arxiv.org/abs/arxivid
+  - [Website](https://example.com/project/website): https://example.com/project/website
+- Relevant paper: Name of another relevant paper
+  - Venue: VENUE, year
+  - [arXiv](https://arxiv.org/abs/arxivid): https://arxiv.org/abs/arxivid
+  - [Website](https://example.com/project/website): https://example.com/project/website
+```
+
+Format (Chinese):
+
+```markdown
+### 相关链接
+
+- [原文章](https://example.com/article)：https://example.com/article
+- 相关论文：Name of the relevant paper
+  - 发表场所：VENUE, year
+  - [arXiv](https://arxiv.org/abs/arxivid)：https://arxiv.org/abs/arxivid
+  - [主页](https://example.com/project/website)：https://example.com/project/website
+- 相关论文：Name of another relevant paper
+  - 发表场所：VENUE, year
+  - [arXiv](https://arxiv.org/abs/arxivid)：https://arxiv.org/abs/arxivid
+  - [主页](https://example.com/project/website)：https://example.com/project/website
+```
+
+- Sort papers by relevance to the news article.
+- Use English for `VENUE, year` even if the article's main language is Chinese.
+- If the paper has not yet been published or its venue cannot be identified, do not include the venue bullet item.
+- If the arXiv page cannot be found, write `- arXiv: not found` or `- arXiv：未找到`.
+- If the project website cannot be found from the paper PDF (primarily check the abstract), do not include the website bullet item.
+
+## Front matter
+
+Include at least the following front matter fields.
+
+- `title`: should be descriptive, plain, and readable.
+- `date`: Use the publication date of the input news article in UTC+8.
+- `description`: Summarize or describe the news in no more than several sentences.
+- `categories`:
+  - Use title case.
+  - Propose the category (and subcategory, if applicable) first independently of existing ones. Existing categories and subcategories are provided in the prompt. If your proposed category (and/or subcategory) is semantically identical to an existing one, use the existing one for consistency and simplicity.
+- `tags`:
+  - Use lowercase ASCII-friendly slugs.
+  - Propose the tags first independently of existing ones. Existing tags are provided in the prompt. If your proposed tags are semantically identical to existing ones, use the existing ones for consistency and simplicity.
+- `source_url`: URL of the original news article; provided in the prompt
+- `sharer`: the person who shared the news with me; use `unknown` if not explicitly provided in the prompt

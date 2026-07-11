@@ -1,0 +1,4 @@
+interface:
+  display_name: "Runtime Content Conversion"
+  short_description: "Rewrite AI news into plain readable articles"
+  default_prompt: "Use $runtime-content-conversion to convert and rewrite the news article and metadata provided in the prompt."
