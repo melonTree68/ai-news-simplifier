@@ -1,19 +1,19 @@
 ---
 name: runtime-jekyll-formatting
-description: Format article content and metadata decided during the conversion stage of the same runtime task into a Jekyll Chirpy-compatible post. Use to normalize final front matter, Chirpy-specific Markdown extensions, filenames, retained media paths, and Liquid handling, then write the finished post into `_posts`.
+description: Format converted article content and metadata as the third runtime stage into a Jekyll Chirpy-compatible post. Use after runtime-article-acquisition and runtime-content-conversion to normalize final front matter, filenames, retained media paths, and Chirpy syntax, then write the finished post into `_posts`..
 ---
 
 # Runtime Jekyll Formatting
 
 ## Scope
 
-Use this skill only for the formatting stage within the same runtime task that performs content conversion. Work with the article content, title, description, categories, tags, language, and retained media already decided in that task. Do not translate, summarize further, or reinterpret the article except where formatting requires a small mechanical adjustment.
+Use this skill only for the third formatting stage. Work with the converted content and metadata, retained media, and acquisition intermediate path. Do not reacquire, translate, summarize further, or reinterpret the article except where formatting requires a small mechanical adjustment.
 
-The expected runtime order inside a single Codex invocation is:
+The expected runtime order is:
 
-1. The conversion skill determines the plain readable article and semantic metadata.
-2. This skill validates, normalizes, and encodes them as a Chirpy-compatible Jekyll post.
-3. The agent writes the final file directly under `_posts`.
+1. The acquisition skill writes a faithful intermediate post and localizes useful media.
+2. The conversion skill determines the plain readable article, semantic metadata, and retained media.
+3. This skill validates, normalizes, and writes the final Chirpy-compatible post.
 
 ## Chirpy references
 
@@ -26,14 +26,15 @@ Read them when applying a Chirpy feature that is not already familiar or when ch
 
 ## Output contract
 
-Create exactly one Markdown post in `_posts`, unless explicitly instructed otherwise.
+Create exactly one final Markdown post in `_posts`, unless explicitly instructed otherwise. The acquisition intermediate already present in `_posts` is a disposable input, not an additional final post.
 
 - Filename: `_posts/YYYY-MM-DD-english-ascii-kebab-slug.md`.
 - Use the runtime processing date in `Asia/Shanghai` for the filename prefix, regardless of the original article publication date.
 - Build the slug from the title as English ASCII kebab-case. Translate or transliterate only for the slug; do not alter the title or body language.
-- If the filename already exists, append `-2`, then `-3`, and continue until the filename is free. When the article has retained local media, also require the corresponding media directory name to be free before selecting the suffix.
+- If the filename already exists, append `-2`, then `-3`, and continue until the filename is free. When the article has retained local media, also require the target media directory name to be free, except when it is the acquisition stage's current temporary media directory for this article.
 - Front matter `date`: convert the original article publication timestamp to UTC+8. If unavailable, use the current `Asia/Shanghai` timestamp.
 - Required front matter fields: `title`, `date`, `description`, `categories`, `tags`, `source_url`, `sharer`.
+- After the final post and media references pass all safety checks, delete the acquisition intermediate file identified by `acquisition_intermediate: true`. Never delete it before successful final validation.
 - On success, report only the absolute path of the created post.
 
 ## Front matter rules
@@ -111,8 +112,8 @@ Use only resources retained during the conversion stage or already present in th
 
 For retained local media under `assets/posts/<post-name>/{images,audio,video}`:
 
-1. Determine the final unique post slug, including any `-2`, `-3`, or later collision suffix.
-2. Rename the temporary `<post-name>` directory to `assets/posts/<final-slug>`.
+1. Determine the final unique post slug, including any `-2`, `-3`, or later collision suffix. Treat the current acquisition media directory as owned input, not as a collision.
+2. Rename the temporary `<post-name>` directory to `assets/posts/<final-slug>` only when the names differ.
 3. Rewrite every affected local media reference in the article to the renamed directory before writing the post.
 
 - Add dimensions when known to reduce layout shift:
@@ -152,5 +153,6 @@ Before creating the file, verify:
 - Categories and tags are normalized.
 - Liquid is disabled unless a real Chirpy Liquid include is required.
 - Optional Chirpy feature flags match the body content.
+- The acquisition intermediate path is known, is marked `acquisition_intermediate: true`, and is distinct from the final post.
 
 If a check fails and cannot be repaired mechanically, stop without writing and report the missing requirement.

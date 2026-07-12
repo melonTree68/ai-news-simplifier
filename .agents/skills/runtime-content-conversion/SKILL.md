@@ -1,9 +1,13 @@
 ---
 name: runtime-content-conversion
-description: Convert and rewrite AI news articles and accompanying metadata into plain, readable content focused on technical substance. Use during runtime when a prompt provides a news article and metadata that must be simplified before Jekyll/Chirpy formatting.
+description: Convert and rewrite an acquired AI news intermediate post and accompanying metadata into plain, readable content focused on technical substance. Use as the second runtime stage after runtime-article-acquisition and before runtime-jekyll-formatting.
 ---
 
 # Conversion Instructions
+
+## Scope and input
+
+Read the faithful intermediate Markdown file and localized media produced by `runtime-article-acquisition`. Do not fetch the source article, redownload media, reconstruct omitted source structure, or modify the acquisition intermediate file.
 
 Use the language specified in the prompt for the article. `en` stands for English and `cn` for (Simplified) Chinese.
 
@@ -59,7 +63,7 @@ You can rewrite the article instead of merely converting it to Markdown.
 
 ### External resources
 
-For necessary external resources (e.g., images, audio, and video), download them to local directories `assets/posts/<post-name>/{images,audio,video}` and reference them in the Markdown file. The `<post-name>` field here is just a temporary placeholder and will be normalized in Jekyll formatting stage.
+Use only resources localized by acquisition; do not download media. Delete localized files discarded by conversion, but do not rename the temporary `<post-name>` media directory.
 
 ### Links section
 

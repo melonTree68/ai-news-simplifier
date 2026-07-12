@@ -1,0 +1,4 @@
+interface:
+  display_name: "Runtime Article Acquisition"
+  short_description: "Fetch articles and localize source media faithfully"
+  default_prompt: "Use $runtime-article-acquisition to fetch the supplied article, localize useful media, and create the faithful intermediate post."

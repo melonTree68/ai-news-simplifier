@@ -1,6 +1,6 @@
 ---
 name: dev-workflow
-description: Project-local development workflow for the AI news simplifier. Use during development to understand the intended CLI-plus-local-Web-UI product shape, module boundaries, Codex runtime integration, article processing flow, metadata responsibilities, local Jekyll/Chirpy site output, and statistics features; do not use this skill for runtime article conversion or runtime Jekyll formatting details.
+description: Project-local development workflow for the AI news simplifier. Use during development to understand the intended CLI-plus-local-Web-UI product shape, module boundaries, Codex runtime integration, article processing flow, metadata responsibilities, local Jekyll/Chirpy site output, and statistics features; do not use this skill for runtime article acquisition, conversion, or Jekyll formatting details.
 ---
 
 # Dev Workflow
@@ -9,7 +9,7 @@ description: Project-local development workflow for the AI news simplifier. Use 
 
 Use this skill only in development. It records the current product direction and collaboration boundaries for this project. Runtime agents should ignore it.
 
-Do not put runtime formatting rules here. Keep runtime-specific instructions in runtime-prefixed skills such as `runtime-jekyll-formatting`.
+Do not put runtime rules here. Keep runtime-specific instructions in runtime-prefixed skills.
 
 ## Product shape
 
@@ -20,11 +20,12 @@ The tool accepts a link to an AI news article and produces a plain, readable Mar
 ## Core workflow
 
 1. The user enters an AI news article URL in the local Web UI or CLI.
-2. The CLI performs the article acquisition and invokes Codex non-interactively exactly once per article.
-3. Within that single run/task, the Codex prompt composes independent runtime skills:
-   - a content conversion skill that decides the plain readable article body and semantic metadata;
-   - a Jekyll formatting skill that encodes those decisions as a Chirpy-compatible post.
-4. The runtime agent handles the transition between conversion and formatting itself. Do not prescribe or persist a particular intermediate-product form between the stages.
+2. The CLI invokes Codex non-interactively exactly once per article.
+3. Within that single run/task, the Codex prompt composes three independent runtime skills in order:
+   - article acquisition writes a faithful intermediate post and localizes source media;
+   - content conversion decides the plain readable article and semantic metadata;
+   - Jekyll formatting writes the Chirpy-compatible final post.
+4. The acquisition intermediate under `_posts` is the explicit handoff to later stages and is deleted after the final post succeeds.
 5. The runtime output is written into the local Jekyll/Chirpy website, normally under `_posts`.
 6. The Web UI shows generated articles and aggregate statistics.
 
@@ -32,14 +33,14 @@ The tool accepts a link to an AI news article and produces a plain, readable Mar
 
 Keep these responsibilities separated:
 
-- Acquisition: fetch or receive the original article URL and source content.
-- Conversion: simplify the article into a plain readable version; choose title, description, categories, tags, and other semantic metadata.
-- Formatting: encode the content and metadata decisions from the same runtime task as a valid Jekyll/Chirpy post.
+- Acquisition: fetch the source, write the faithful intermediate, and localize source media.
+- Conversion: simplify the acquired article, choose semantic metadata, and remove discarded media.
+- Formatting: encode conversion decisions as a valid Jekyll/Chirpy post and remove the intermediate after success.
 - Storage: persist posts and any indexing/statistics data needed by the UI.
 - Web UI: provide local input, review, browsing, and statistics views.
 - Statistics: compute frequent topics, keywords, tags, categories, sources, and related summaries from generated articles and stored metadata.
 
-The conversion and formatting runtime skills are logically decoupled, even if they are used in the same non-interactive Codex invocation.
+The acquisition, conversion, and formatting runtime skills are logically decoupled, even though used in the same non-interactive Codex invocation.
 
 The Rust CLI wrapper is maintained under `cli/`. Use `dev-cli-wrapper` for its command contracts, configuration, prompt assembly, taxonomy discovery, shell execution, and testing workflow; keep this skill focused on product-level boundaries.
 
