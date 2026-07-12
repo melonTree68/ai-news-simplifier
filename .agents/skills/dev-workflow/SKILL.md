@@ -41,6 +41,8 @@ Keep these responsibilities separated:
 
 The conversion and formatting runtime skills are logically decoupled, even if they are used in the same non-interactive Codex invocation.
 
+The Rust CLI wrapper is maintained under `cli/`. Use `dev-cli-wrapper` for its command contracts, configuration, prompt assembly, taxonomy discovery, shell execution, and testing workflow; keep this skill focused on product-level boundaries.
+
 ## Development guidance
 
 - Prefer project-local skills under `.agents/skills` for durable project knowledge.

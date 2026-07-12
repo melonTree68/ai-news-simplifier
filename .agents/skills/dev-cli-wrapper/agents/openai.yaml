@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev CLI Wrapper"
+  short_description: "Maintain the Rust news CLI wrapper workflow"
+  default_prompt: "Use $dev-cli-wrapper to develop or maintain the AI News Simplifier Rust CLI wrapper."
