@@ -43,7 +43,7 @@ pub enum ConfigName {
     Path,
 }
 
-#[derive(Clone, Debug, ValueEnum)]
+#[derive(Clone, Copy, Debug, ValueEnum)]
 pub enum CompletionShell {
     Bash,
     Zsh,

@@ -8,10 +8,11 @@ use std::io::Write;
 use std::process::Command as ProcessCommand;
 
 use anyhow::{Context, Result};
-use clap::Parser;
+use clap::{CommandFactory, Parser};
+use clap_complete::{Shell, generate};
 use tempfile::Builder;
 
-use crate::cli::{Cli, Command, ConfigName};
+use crate::cli::{Cli, Command, CompletionShell, ConfigName};
 use crate::config::ConfigStore;
 
 pub fn run() -> Result<u8> {
@@ -56,8 +57,11 @@ fn run_with(cli: Cli, store: ConfigStore) -> Result<u8> {
         Command::Add { article_url, sharer, lang } => {
             return add_article(&store, &article_url, &sharer, &lang);
         }
-        Command::Serve { .. } | Command::Completions { .. } => {
-            anyhow::bail!("command implementation is not available yet")
+        Command::Serve { jekyll_arguments } => {
+            return serve(&store, &jekyll_arguments);
+        }
+        Command::Completions { shell } => {
+            print_completions(shell);
         }
     }
 
@@ -87,16 +91,39 @@ fn add_article(store: &ConfigStore, article_url: &str, sharer: &str, lang: &str)
     prompt_file.write_all(assembled.as_bytes()).context("failed to write temporary prompt")?;
     prompt_file.flush().context("failed to flush temporary prompt")?;
 
-    let command = config
-        .conversion_command
-        .replace("/path/to/repo", &shell::quote(&repository))
-        .replace("prompt.md", &shell::quote(prompt_file.path()));
-    let shell = std::env::var_os("SHELL").context("SHELL is not set")?;
-    let status = ProcessCommand::new(shell)
-        .args(["-lc", &command])
-        .status()
-        .context("failed to start conversion command")?;
+    let command = shell::conversion_command(&config.conversion_command, &repository, prompt_file.path());
+    let status = run_shell(&command, None)?;
     Ok(exit_code(status.code()))
+}
+
+fn serve(store: &ConfigStore, arguments: &[String]) -> Result<u8> {
+    let config = store.load()?;
+    let repository = config.repository_path.context("repository path is not configured")?;
+    let command = shell::serve_command(arguments);
+    let status = run_shell(&command, Some(&repository))?;
+    Ok(exit_code(status.code()))
+}
+
+fn run_shell(command: &str, current_dir: Option<&std::path::Path>) -> Result<std::process::ExitStatus> {
+    let shell = std::env::var_os("SHELL").context("SHELL is not set")?;
+    let mut process = ProcessCommand::new(shell);
+    process.args(["-lc", command]);
+    if let Some(current_dir) = current_dir {
+        process.current_dir(current_dir);
+    }
+    process.status().context("failed to start shell command")
+}
+
+fn print_completions(shell: CompletionShell) {
+    write_completions(shell, &mut std::io::stdout());
+}
+
+fn write_completions(shell: CompletionShell, writer: &mut dyn Write) {
+    let shell = match shell {
+        CompletionShell::Bash => Shell::Bash,
+        CompletionShell::Zsh => Shell::Zsh,
+    };
+    generate(shell, &mut Cli::command(), "news", writer);
 }
 
 fn exit_code(code: Option<i32>) -> u8 {
@@ -139,5 +166,16 @@ mod tests {
     fn config_store_uses_supplied_location() {
         let path = PathBuf::from("/tmp/news-tests/config.toml");
         assert_eq!(ConfigStore::new(path.clone()).path(), path.as_path());
+    }
+
+    #[test]
+    fn generates_bash_and_zsh_completions() {
+        for shell in [CompletionShell::Bash, CompletionShell::Zsh] {
+            let mut output = Vec::new();
+            write_completions(shell, &mut output);
+            let output = String::from_utf8(output).unwrap();
+            assert!(output.contains("news"));
+            assert!(output.contains("completions"));
+        }
     }
 }
