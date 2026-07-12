@@ -28,6 +28,7 @@ Keep CLI text and code in English. Preserve non-zero child exit statuses.
 - Embed `cli/prompt-template.md` with `include_str!`; do not depend on the process working directory for the template.
 - Create assembled prompts as random temporary files under the system temporary directory and rely on scoped cleanup on every return path.
 - Execute conversion and serve commands through `$SHELL -lc`. Shell-quote every substituted path and forwarded Jekyll argument. The configured conversion command itself is trusted user input.
+- Before selecting Ruby for `news serve`, source `$(brew --prefix chruby)/share/chruby/chruby.sh` inside the spawned shell. Do not assume login shells load the user's interactive startup files.
 
 ## Taxonomy discovery
 
@@ -46,3 +47,9 @@ Read `.md` and `.markdown` files directly under `_posts` and parse their YAML fr
 3. Add focused tests beside the module whose contract changes. Cover exact prompt formatting and shell quoting because small changes there affect runtime behavior.
 4. When Rust is available, run formatting, unit tests, and linting before delivery. If the user explicitly excludes Rust execution, do not install Rust or attempt a workaround; report that checks were not run.
 5. Update this skill whenever CLI architecture, commands, configuration, or runtime invocation rules change.
+
+## Common issues
+
+### `chruby` is not found by `news serve`
+
+`chruby` is a shell function, not a standalone executable. Users commonly initialize it in `.zshrc`, but `$SHELL -lc` does not load interactive Zsh configuration. Keep the explicit `chruby.sh` source step in the generated serve command instead of changing all CLI subprocesses to interactive shells.

@@ -13,7 +13,12 @@ pub fn conversion_command(template: &str, repository: &Path, prompt: &Path) -> S
 }
 
 pub fn serve_command(arguments: &[String]) -> String {
-    let mut command = "chruby ruby-3.4.1 && bundle exec jekyll serve".to_owned();
+    let mut command = concat!(
+        "source \"$(brew --prefix chruby)/share/chruby/chruby.sh\"",
+        " && chruby ruby-3.4.1",
+        " && bundle exec jekyll serve"
+    )
+    .to_owned();
     for argument in arguments {
         command.push(' ');
         command.push_str(&quote(argument));
@@ -37,7 +42,10 @@ mod tests {
             Path::new("/tmp/repo with spaces"),
             Path::new("/tmp/a'b.md"),
         );
-        assert_eq!(command, "tool -C '/tmp/repo with spaces' < '/tmp/a'\"'\"'b.md'");
+        assert_eq!(
+            command,
+            "tool -C '/tmp/repo with spaces' < '/tmp/a'\"'\"'b.md'"
+        );
     }
 
     #[test]
@@ -45,7 +53,11 @@ mod tests {
         let arguments = vec!["--livereload".into(), "--host=local machine".into()];
         assert_eq!(
             serve_command(&arguments),
-            "chruby ruby-3.4.1 && bundle exec jekyll serve '--livereload' '--host=local machine'"
+            concat!(
+                "source \"$(brew --prefix chruby)/share/chruby/chruby.sh\"",
+                " && chruby ruby-3.4.1",
+                " && bundle exec jekyll serve '--livereload' '--host=local machine'"
+            )
         );
     }
 }
