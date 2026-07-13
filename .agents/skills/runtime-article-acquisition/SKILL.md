@@ -63,6 +63,8 @@ Do not download obvious junk such as logos, decorative separators, follow/share 
 
 Download retained resources into the matching `images`, `audio`, or `video` directory. Use semantic ASCII names when clear, otherwise stable ordered names. Preserve aspect ratios and download video posters when available.
 
+Download videos immediately after extracting their signed URLs because the signatures may expire quickly. Treat HTTP 401/403 responses, empty or zero-byte files, and media validation failures as signs that a signed URL may have expired. In that case, reacquire the article, extract a fresh signed URL, and download it immediately.
+
 Validate that each response is the expected media type rather than HTML or an error page. For audio and video, verify container, codec, duration, and full decoding. Reference only local paths in the intermediate; do not expose temporary CDN authorization URLs.
 
 For browser video, choose once before download: among publisher-provided renditions no wider than 1280 pixels, select the highest-resolution MP4. If none qualify, select the smallest rendition above 1280 pixels. Prefer H.264 `yuv420p` with AAC or no audio. If the selected file does not meet that codec profile, transcode it to H.264/AAC with normalized timestamps and fast-start metadata before referencing it.

@@ -125,6 +125,7 @@ For retained local media under `assets/posts/<post-name>/{images,audio,video}`:
 - Put an italic caption on the line immediately after a centered/default image when a caption is provided.
 - For positioned images, use `.normal`, `.left`, or `.right`; do not add a caption to positioned images.
 - Use `.light`, `.dark`, `.shadow`, or preview `image:` front matter only when the required resources and metadata are explicitly available.
+- Deliberately control width and height for raw HTML `<video>` elements. For example, use `style="max-width: 100%; height: auto;"` when needed to prevent overflow beyond the post column.
 - Use Chirpy Liquid embeds only for retained videos/audio where the exact supported ID is provided.
 
 ### Math and Mermaid
