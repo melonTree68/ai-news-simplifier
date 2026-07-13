@@ -22,6 +22,10 @@ package-lock.json
 !.vscode/extensions.json
 !.vscode/tasks.json
 
+# Generated posts
+/_posts/
+/assets/posts/
+
 # Misc
 _sass/vendors
 assets/js/dist
