@@ -54,8 +54,21 @@ fn run_with(cli: Cli, store: ConfigStore) -> Result<u8> {
             println!("path: {}", config::display_path(config.repository_path.as_deref()));
             println!("cmd: {}", config.conversion_command);
         }
-        Command::Add { article_url, sharer, lang } => {
-            return add_article(&store, &article_url, &sharer, &lang);
+        Command::Add {
+            article_url,
+            sharer,
+            lang,
+            conversion_command,
+            repository_path,
+        } => {
+            return add_article(
+                &store,
+                &article_url,
+                &sharer,
+                &lang,
+                conversion_command,
+                repository_path,
+            );
         }
         Command::Serve { jekyll_arguments } => {
             return serve(&store, &jekyll_arguments);
@@ -68,8 +81,16 @@ fn run_with(cli: Cli, store: ConfigStore) -> Result<u8> {
     Ok(0)
 }
 
-fn add_article(store: &ConfigStore, article_url: &str, sharer: &str, lang: &str) -> Result<u8> {
-    let config = store.load()?;
+fn add_article(
+    store: &ConfigStore,
+    article_url: &str,
+    sharer: &str,
+    lang: &str,
+    conversion_command: Option<String>,
+    repository_path: Option<std::path::PathBuf>,
+) -> Result<u8> {
+    let mut config = store.load()?;
+    config.apply_runtime_overrides(conversion_command, repository_path)?;
     let repository = config.repository_path.context("repository path is not configured")?;
     let (taxonomy, warnings) = taxonomy::collect(&repository.join("_posts"))?;
     for warning in warnings {
@@ -140,10 +161,43 @@ mod tests {
     fn add_defaults_are_stable() {
         let cli = Cli::try_parse_from(["news", "add", "https://example.com/article"]).unwrap();
         match cli.command {
-            Command::Add { article_url, sharer, lang } => {
+            Command::Add {
+                article_url,
+                sharer,
+                lang,
+                conversion_command,
+                repository_path,
+            } => {
                 assert_eq!(article_url, "https://example.com/article");
                 assert_eq!(sharer, "unknown");
                 assert_eq!(lang, "cn");
+                assert!(conversion_command.is_none());
+                assert!(repository_path.is_none());
+            }
+            _ => panic!("expected add command"),
+        }
+    }
+
+    #[test]
+    fn add_accepts_runtime_config_overrides() {
+        let cli = Cli::try_parse_from([
+            "news",
+            "add",
+            "https://example.com/article",
+            "--cmd",
+            "tool -C /path/to/repo < prompt.md",
+            "--path",
+            "/tmp/site",
+        ])
+        .unwrap();
+        match cli.command {
+            Command::Add {
+                conversion_command,
+                repository_path,
+                ..
+            } => {
+                assert_eq!(conversion_command.as_deref(), Some("tool -C /path/to/repo < prompt.md"));
+                assert_eq!(repository_path.as_deref(), Some(std::path::Path::new("/tmp/site")));
             }
             _ => panic!("expected add command"),
         }

@@ -23,6 +23,23 @@ impl Default for Config {
     }
 }
 
+impl Config {
+    pub fn apply_runtime_overrides(
+        &mut self,
+        conversion_command: Option<String>,
+        repository_path: Option<PathBuf>,
+    ) -> Result<()> {
+        if let Some(command) = conversion_command {
+            validate_conversion_command(&command)?;
+            self.conversion_command = command;
+        }
+        if let Some(path) = repository_path {
+            self.repository_path = Some(validate_repository(&path)?);
+        }
+        Ok(())
+    }
+}
+
 pub struct ConfigStore {
     path: PathBuf,
 }
@@ -114,5 +131,29 @@ mod tests {
         let loaded = store.load().unwrap();
         assert_eq!(loaded.repository_path, config.repository_path);
         assert_eq!(loaded.conversion_command, config.conversion_command);
+    }
+
+    #[test]
+    fn runtime_overrides_are_validated_without_being_persisted() {
+        let temp = tempfile::tempdir().unwrap();
+        let repository = temp.path().join("site");
+        fs::create_dir_all(repository.join("_posts")).unwrap();
+        fs::create_dir(repository.join("assets")).unwrap();
+        let store = ConfigStore::new(temp.path().join("config.toml"));
+        store.save(&Config::default()).unwrap();
+
+        let mut runtime_config = store.load().unwrap();
+        runtime_config
+            .apply_runtime_overrides(
+                Some("other -C /path/to/repo < prompt.md".into()),
+                Some(repository.clone()),
+            )
+            .unwrap();
+
+        assert_eq!(runtime_config.repository_path, Some(repository.canonicalize().unwrap()));
+        assert_eq!(runtime_config.conversion_command, "other -C /path/to/repo < prompt.md");
+        let persisted = store.load().unwrap();
+        assert!(persisted.repository_path.is_none());
+        assert_eq!(persisted.conversion_command, DEFAULT_CONVERSION_COMMAND);
     }
 }

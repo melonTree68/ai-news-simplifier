@@ -17,6 +17,10 @@ pub enum Command {
         sharer: String,
         #[arg(long, default_value = "cn")]
         lang: String,
+        #[arg(long = "cmd", value_name = "CONVERSION_COMMAND")]
+        conversion_command: Option<String>,
+        #[arg(long = "path", value_name = "REPO_PATH")]
+        repository_path: Option<PathBuf>,
     },
     Cmd {
         conversion_command: Option<String>,

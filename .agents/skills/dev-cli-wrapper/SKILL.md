@@ -13,7 +13,7 @@ The crate builds the `news` binary. It is separate from the Jekyll site while op
 
 ## Command contract
 
-- `news add <article-url> [--sharer <sharer>] [--lang <language>]` assembles one runtime prompt and invokes Codex once.
+- `news add <article-url> [--sharer <sharer>] [--lang <language>] [--cmd <conversion-command>] [--path <repo-path>]` assembles one runtime prompt and invokes Codex once. The `--cmd` and `--path` values override stored configuration only for that invocation.
 - `news cmd [<conversion-command>]`, `news path [<repo-path>]`, `news reset <cmd|path>`, and `news config` manage local configuration.
 - `news serve [<jekyll-argument>...]` runs the configured site's Jekyll server after selecting Ruby 3.4.1 with `chruby`.
 - `news completions <bash|zsh>` writes completion source to stdout without modifying shell files.
@@ -25,6 +25,7 @@ Keep CLI text and code in English. Preserve non-zero child exit statuses.
 - Store configuration at `~/.config/news/config.toml`.
 - Treat a repository path as valid only when `_posts` and `assets` are directories, then store its canonical absolute path.
 - Require conversion commands to contain `/path/to/repo` and `prompt.md`.
+- Validate `news add --cmd` and `--path` with the same rules as persistent setters, apply them after loading configuration, and never save the resulting runtime-only configuration.
 - Embed `cli/prompt-template.md` with `include_str!`; do not depend on the process working directory for the template.
 - Create assembled prompts as random temporary files under the system temporary directory and rely on scoped cleanup on every return path.
 - Execute conversion and serve commands through `$SHELL -lc`. Shell-quote every substituted path and forwarded Jekyll argument. The configured conversion command itself is trusted user input.
