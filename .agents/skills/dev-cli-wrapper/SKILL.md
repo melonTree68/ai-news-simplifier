@@ -53,3 +53,7 @@ Read `.md` and `.markdown` files directly under `_posts` and parse their YAML fr
 ### `chruby` is not found by `news serve`
 
 `chruby` is a shell function, not a standalone executable. Users commonly initialize it in `.zshrc`, but `$SHELL -lc` does not load interactive Zsh configuration. Keep the explicit `chruby.sh` source step in the generated serve command instead of changing all CLI subprocesses to interactive shells.
+
+### Test-only accessor triggers `dead_code`
+
+Do not add production accessors solely to assert stored private fields in tests. Test configuration behavior through load/save round trips; otherwise the library build reports the accessor as unused even when test builds call it.

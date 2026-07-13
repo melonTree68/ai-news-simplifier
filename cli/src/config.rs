@@ -37,10 +37,6 @@ impl ConfigStore {
         Self { path }
     }
 
-    pub fn path(&self) -> &Path {
-        &self.path
-    }
-
     pub fn load(&self) -> Result<Config> {
         if !self.path.exists() {
             return Ok(Config::default());

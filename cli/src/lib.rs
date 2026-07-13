@@ -132,8 +132,6 @@ fn exit_code(code: Option<i32>) -> u8 {
 
 #[cfg(test)]
 mod tests {
-    use std::path::PathBuf;
-
     use clap::Parser;
 
     use super::*;
@@ -160,12 +158,6 @@ mod tests {
             }
             _ => panic!("expected serve command"),
         }
-    }
-
-    #[test]
-    fn config_store_uses_supplied_location() {
-        let path = PathBuf::from("/tmp/news-tests/config.toml");
-        assert_eq!(ConfigStore::new(path.clone()).path(), path.as_path());
     }
 
     #[test]
