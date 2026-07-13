@@ -13,6 +13,10 @@ Use the language specified in the prompt for the article. `en` stands for Englis
 
 ## Main body
 
+### Output wording
+
+- Never use `不是……而是……` constructions or equivalent contrastive reframing in your own writing.
+
 ### Contents conversion
 
 Core idea: The converted news article should be plain and readable. Focus on technical contents.
