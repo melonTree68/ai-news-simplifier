@@ -70,6 +70,8 @@ Normalize fields mechanically:
 
 Apply Chirpy extensions only when they improve fidelity or are required by the provided content. Do not decorate ordinary articles with unnecessary theme features.
 
+Use ASCII parentheses `(...)` throughout the post; replace all full-width Chinese parentheses `（...）`.
+
 ### Prompt blocks
 
 Use Chirpy prompt classes for callouts that the conversion skill has clearly marked as notes, tips, warnings, or risks:
@@ -116,13 +118,15 @@ For retained local media under `assets/posts/<post-name>/{images,audio,video}`:
 2. Rename the temporary `<post-name>` directory to `assets/posts/<final-slug>` only when the names differ.
 3. Rewrite every affected local media reference in the article to the renamed directory before writing the post.
 
+- If an image is a screenshot of a simple table that can clearly be reproduced in Markdown, replace it with a Markdown table, adjust it when useful, and delete the image.
+
 - Add dimensions when known to reduce layout shift:
 
   ```markdown
   ![Alt text](/assets/img/example.png){: width="700" height="400" }
   ```
 
-- Put an italic caption on the line immediately after a centered/default image when a caption is provided.
+- Put an italic caption on the line immediately after every centered/default image.
 - For positioned images, use `.normal`, `.left`, or `.right`; do not add a caption to positioned images.
 - Use `.light`, `.dark`, `.shadow`, or preview `image:` front matter only when the required resources and metadata are explicitly available.
 - Deliberately control width and height for raw HTML `<video>` elements. For example, use `style="max-width: 100%; height: auto;"` when needed to prevent overflow beyond the post column.
@@ -130,9 +134,11 @@ For retained local media under `assets/posts/<post-name>/{images,audio,video}`:
 
 ### Math and Mermaid
 
+- Follow the math delimiter requirements in `references/2019-08-08-text-and-typography.md` exactly. Replace unsupported `\(...\)` and `\[...\]` delimiters before writing.
+- Convert bare Unicode math symbols and mathematical expressions in inline code to properly typeset math.
 - If the body contains MathJax display or equation syntax, set `math: true`.
 - If the body contains a `mermaid` fenced code block, set `mermaid: true`.
-- Keep math and diagrams exactly as prepared by the conversion stage except for required fencing/front matter.
+- Keep math content and diagrams exactly as prepared by the conversion stage except for delimiter normalization and required fencing/front matter.
 
 ### Liquid handling
 
@@ -151,6 +157,8 @@ Before creating the file, verify:
 - The post has valid front matter with all required fields.
 - The filename is unique under `_posts`.
 - Any retained-media directory uses the final unique post slug, and every affected local reference points to the renamed location.
+- Every centered/default image has a caption, and no simple Markdown-reproducible table remains as an image.
+- The post contains only ASCII parentheses and supported math delimiters; all mathematical content is typeset as math, with no bare Unicode math symbols or mathematical expressions in inline code.
 - Categories and tags are normalized.
 - Liquid is disabled unless a real Chirpy Liquid include is required.
 - Optional Chirpy feature flags match the body content.
