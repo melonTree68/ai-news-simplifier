@@ -156,20 +156,22 @@ If the post must use Chirpy Liquid includes, such as video/audio embeds:
 2. Escape unrelated literal Liquid-looking content with raw/endraw blocks.
 3. Keep the include minimal and based only on exact provided media identifiers.
 
-## Safety checks before writing
+## Final checklist
 
-Before creating the file, verify:
+After creating the file, verify each of the following requirements very carefully before finishing the task. If a check fails, try to amend it. If a failed check cannot be repaired mechanically, stop without writing and report the missing requirement.
 
 - The post has valid front matter with all required fields.
 - The filename is unique under `_posts`.
 - Any retained-media directory uses the final unique post slug, and every affected local reference points to the renamed location.
 - Every retained external resource is necessary to illustrate technical content or is a project demo.
-- Every centered/default image has a caption without source-provenance wording, and no Markdown-reproducible table or mathematical formula remains as an image.
+- Every centered/default image has a caption without source-provenance wording.
+- No Markdown-reproducible table or mathematical formula remains as an image.
 - No table significantly exceeds the post column width.
-- The post contains only ASCII parentheses and supported math delimiters; all mathematical content is typeset as math, with no bare Unicode math symbols or mathematical expressions in inline code.
+- The post contains no `不是...而是...` constructions or equivalent contrastive reframing.
+- The post contains no subjective commentary or judgment of your own.
+- Spaces are inserted between Chinese and English text.
+- The post contains only ASCII parentheses and quotation marks.
+- The post contains only supported math delimiters. `\(...\)` and `\[...\]` are unsupported; use search commands to search for them.
+- All mathematical content is typeset as math, with no bare Unicode math symbols or mathematical expressions in inline code.
 - Categories and tags are normalized.
 - Liquid is disabled unless a real Chirpy Liquid include is required.
-- Optional Chirpy feature flags match the body content.
-- The acquisition intermediate path is known, is marked `acquisition_intermediate: true`, and is distinct from the final post.
-
-If a check fails and cannot be repaired mechanically, stop without writing and report the missing requirement.

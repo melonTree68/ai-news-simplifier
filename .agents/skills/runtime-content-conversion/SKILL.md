@@ -15,7 +15,7 @@ Use the language specified in the prompt for the article. `en` stands for Englis
 
 ### Output wording
 
-- Never use `不是……而是……` constructions or equivalent contrastive reframing in your own writing.
+- Never use `不是...而是...` constructions or equivalent contrastive reframing in your own writing.
 - Keep non-Chinese personal names and related terms in non-Chinese forms, such as Schrödinger, Pauli, Monte Carlo, and Gauss; never translate them into Chinese.
 - Never use `文章称`, `团队称`, `发布方称`, `根据发布材料`, and similar attribution phrases.
 - Use ASCII parentheses `(...)`, including in Chinese articles; never use full-width Chinese parentheses `（...）`.
