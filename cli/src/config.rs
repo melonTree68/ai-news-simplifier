@@ -12,6 +12,9 @@ pub const DEFAULT_CONVERSION_COMMAND: &str =
 pub struct Config {
     pub repository_path: Option<PathBuf>,
     pub conversion_command: String,
+    pub lang: String,
+    pub sharer: String,
+    pub editor: String,
 }
 
 impl Default for Config {
@@ -19,6 +22,9 @@ impl Default for Config {
         Self {
             repository_path: None,
             conversion_command: DEFAULT_CONVERSION_COMMAND.into(),
+            lang: "cn".into(),
+            sharer: "unknown".into(),
+            editor: "vi".into(),
         }
     }
 }
@@ -28,6 +34,8 @@ impl Config {
         &mut self,
         conversion_command: Option<String>,
         repository_path: Option<PathBuf>,
+        lang: Option<String>,
+        sharer: Option<String>,
     ) -> Result<()> {
         if let Some(command) = conversion_command {
             validate_conversion_command(&command)?;
@@ -35,6 +43,12 @@ impl Config {
         }
         if let Some(path) = repository_path {
             self.repository_path = Some(validate_repository(&path)?);
+        }
+        if let Some(lang) = lang {
+            self.lang = lang;
+        }
+        if let Some(sharer) = sharer {
+            self.sharer = sharer;
         }
         Ok(())
     }
@@ -101,6 +115,9 @@ mod tests {
         let config = Config::default();
         assert!(config.repository_path.is_none());
         assert_eq!(config.conversion_command, DEFAULT_CONVERSION_COMMAND);
+        assert_eq!(config.lang, "cn");
+        assert_eq!(config.sharer, "unknown");
+        assert_eq!(config.editor, "vi");
     }
 
     #[test]
@@ -126,11 +143,17 @@ mod tests {
         let config = Config {
             repository_path: Some(PathBuf::from("/tmp/site")),
             conversion_command: "tool /path/to/repo prompt.md".into(),
+            lang: "en".into(),
+            sharer: "Alice".into(),
+            editor: "nvim".into(),
         };
         store.save(&config).unwrap();
         let loaded = store.load().unwrap();
         assert_eq!(loaded.repository_path, config.repository_path);
         assert_eq!(loaded.conversion_command, config.conversion_command);
+        assert_eq!(loaded.lang, config.lang);
+        assert_eq!(loaded.sharer, config.sharer);
+        assert_eq!(loaded.editor, config.editor);
     }
 
     #[test]
@@ -147,13 +170,32 @@ mod tests {
             .apply_runtime_overrides(
                 Some("other -C /path/to/repo < prompt.md".into()),
                 Some(repository.clone()),
+                Some("en".into()),
+                Some("Bob".into()),
             )
             .unwrap();
 
         assert_eq!(runtime_config.repository_path, Some(repository.canonicalize().unwrap()));
         assert_eq!(runtime_config.conversion_command, "other -C /path/to/repo < prompt.md");
+        assert_eq!(runtime_config.lang, "en");
+        assert_eq!(runtime_config.sharer, "Bob");
         let persisted = store.load().unwrap();
         assert!(persisted.repository_path.is_none());
         assert_eq!(persisted.conversion_command, DEFAULT_CONVERSION_COMMAND);
+        assert_eq!(persisted.lang, "cn");
+        assert_eq!(persisted.sharer, "unknown");
+        assert_eq!(persisted.editor, "vi");
+    }
+
+    #[test]
+    fn missing_new_fields_use_defaults() {
+        let config: Config = toml::from_str(&format!(
+            "conversion_command = {:?}\n",
+            DEFAULT_CONVERSION_COMMAND
+        ))
+        .unwrap();
+        assert_eq!(config.lang, "cn");
+        assert_eq!(config.sharer, "unknown");
+        assert_eq!(config.editor, "vi");
     }
 }
