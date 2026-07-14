@@ -17,8 +17,10 @@ Use the language specified in the prompt for the article. `en` stands for Englis
 
 - Never use `不是……而是……` constructions or equivalent contrastive reframing in your own writing.
 - Keep non-Chinese personal names and related terms in non-Chinese forms, such as Schrödinger, Pauli, Monte Carlo, and Gauss; never translate them into Chinese.
-- Use `文章称`, `团队称`, `发布方称`, and similar attribution phrases sparingly; overuse can skew the narrative and sound unnatural.
+- Never use `文章称`, `团队称`, `发布方称`, `根据发布材料`, and similar attribution phrases.
 - Use ASCII parentheses `(...)`, including in Chinese articles; never use full-width Chinese parentheses `（...）`.
+- Never use corner brackets `「...」`; use context-appropriate ASCII quotation marks instead.
+- Insert spaces between Chinese and English text.
 - Follow the math delimiter requirements in `runtime-jekyll-formatting` skill and `runtime-jekyll-formatting/references/2019-08-08-text-and-typography.md` exactly.
 - Typeset all mathematical content as math; never use bare Unicode symbols such as `ε` or inline code such as `` `O(d · polylog(1/ε))` ``.
 
@@ -66,14 +68,12 @@ Feel free to
 
 - delete parts that are irrelevant to the technical contents (e.g., promotion-purposed sentences and paragraphs, and decoration-purposed images);
 - remove images and videos that add little value to the technical content;
-- reorder the article's narrative structure to make the core useful technical thread prominent and clear;
+- reorder the article's narrative structure to make the core useful technical thread prominent and clear without omitting any valid technical content;
 - reformat the article for Markdown.
-
-You can rewrite the article instead of merely converting it to Markdown.
 
 ### External resources
 
-Use only resources localized by acquisition; do not download media. Delete localized files discarded by conversion, but do not rename the temporary `<post-name>` media directory.
+Use only resources localized by acquisition; do not download media. Explicitly evaluate whether each resource is necessary to illustrate technical content, and delete it if not. A standalone celebrity portrait is unnecessary; project demo resources must be retained. Do not rename the temporary `<post-name>` media directory.
 
 ### Links section
 
@@ -112,7 +112,7 @@ Template (Chinese):
 ```
 
 - Sort papers by relevance to the news article.
-- Actively search for relevant papers and project links such as arXiv; do not limit this section to links mentioned in the source article.
+- Actively search for papers and project links such as arXiv only for research directly mentioned in the article, even when the source omits the links. Do not add papers that merely cover a related topic.
 - Use English for `VENUE, year` even if the article's main language is Chinese.
 - If the paper has not yet been published or its venue cannot be identified, do not include the venue bullet item.
 - If the arXiv page cannot be found, write `- arXiv: not found` or `- arXiv：未找到`.
@@ -127,8 +127,10 @@ Include at least the following front matter fields.
 - `description`: Summarize or describe the news in no more than several sentences.
 - `categories`:
   - Use title case.
-  - Do not use broad labels such as `AI`; every article is already AI news, so such categories do not distinguish topics.
+  - Do not use broad labels such as `AI`,`Research`, or `Machine Learning`; every article is already AI news (or sometimes quantum science news), so such categories do not distinguish topics.
+  - Use a subcategory only when it adds useful distinction; a category alone is valid, and unnecessary subdivision makes the taxonomy too narrow.
   - Propose the category (and subcategory, if applicable) first independently of existing ones. Existing categories and subcategories are provided in the prompt. If your proposed category (and/or subcategory) is semantically identical to an existing one, use the existing one for consistency and simplicity.
+  - Examples: `[Quantum Science]`, `[AI Safety]` `[Embodied AI, World Models]`, `[LLM, Reinforcement Learning]`, `[LLM, Reward Modeling]`
 - `tags`:
   - Use lowercase ASCII-friendly slugs.
   - If using a company-name tag, use one only for a major company likely to recur, such as `nvidia`, `openai`, `anthropic`, `deepseek`, `bytedance`, or `moonshot-ai`; omit company-name tags for small companies unlikely to recur.

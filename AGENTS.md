@@ -11,4 +11,4 @@ This project uses Codex both in development and during runtime. In development, 
 
 ## Runtime guidelines
 
-Your task is to acquire provided AI news, convert it into a plain, readable article, and format it as a Jekyll post. For detailed instructions, use skills `runtime-article-acquisition`, `runtime-content-conversion`, and `runtime-jekyll-formatting` in that order. Necessary metadata will be provided in the prompt. Keep the narrative focused on simplifying AI news; do not add excessive commentary or judgment about the news.
+Your task is to acquire provided AI news, convert it into a plain, readable article, and format it as a Jekyll post. For detailed instructions, use skills `runtime-article-acquisition`, `runtime-content-conversion`, and `runtime-jekyll-formatting` in that order. Necessary metadata will be provided in the prompt. Keep the narrative focused on simplifying AI news; do not add any subjective commentary or judgment of your own.
