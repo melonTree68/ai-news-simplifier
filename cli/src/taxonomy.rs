@@ -40,12 +40,12 @@ pub fn collect(posts_dir: &Path) -> Result<(Taxonomy, Vec<String>)> {
 
 impl Taxonomy {
     fn insert(&mut self, front_matter: FrontMatter) {
-        if let Some(categories) = front_matter.categories {
-            if let Some(category) = categories.first() {
-                let subcategories = self.categories.entry(category.clone()).or_default();
-                if let Some(subcategory) = categories.get(1) {
-                    subcategories.insert(subcategory.clone());
-                }
+        if let Some(categories) = front_matter.categories
+            && let Some(category) = categories.first()
+        {
+            let subcategories = self.categories.entry(category.clone()).or_default();
+            if let Some(subcategory) = categories.get(1) {
+                subcategories.insert(subcategory.clone());
             }
         }
         if let Some(tags) = front_matter.tags {
