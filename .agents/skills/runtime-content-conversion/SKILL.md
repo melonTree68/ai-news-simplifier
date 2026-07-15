@@ -129,11 +129,15 @@ Include at least the following front matter fields.
   - Use title case.
   - Do not use broad labels such as `AI`,`Research`, or `Machine Learning`; every article is already AI news (or sometimes quantum science news), so such categories do not distinguish topics.
   - Use a subcategory only when it adds useful distinction; a category alone is valid, and unnecessary subdivision makes the taxonomy too narrow.
+  - Treat a subcategory as a child of its category, never as a peer or independent second category.
   - Propose the category (and subcategory, if applicable) first independently of existing ones. Existing categories and subcategories are provided in the prompt. If your proposed category (and/or subcategory) is semantically identical to an existing one, use the existing one for consistency and simplicity.
   - Examples: `[Quantum Science]`, `[AI Safety]` `[Embodied AI, World Models]`, `[LLM, Reinforcement Learning]`, `[LLM, Reward Modeling]`
 - `tags`:
   - Use lowercase ASCII-friendly slugs.
   - If using a company-name tag, use one only for a major company likely to recur, such as `nvidia`, `openai`, `anthropic`, `deepseek`, `bytedance`, or `moonshot-ai`; omit company-name tags for small companies unlikely to recur.
+  - Use a conference or journal name as a tag only when the news itself is about that venue; do not add a venue tag merely because a paper covered by the news was published there.
+  - Do not add tags outside technical domains, such as `child-safety`.
+  - Do not use broad tags such as `ai-alignment`.
   - Do not use multiple tags with the same meaning in one article; for example, choose either `npu` or `ascend`, not both, when they identify the same Huawei accelerator topic.
   - Propose the tags first independently of existing ones. Existing tags are provided in the prompt. If your proposed tags are semantically identical to existing ones, use the existing ones for consistency and simplicity.
 - `source_url`: URL of the original news article; provided in the prompt
