@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Site Customization"
+  short_description: "Maintain local Chirpy site customizations"
+  default_prompt: "Use $dev-site-customization to modify or inspect a local Chirpy site customization."
