@@ -25,8 +25,8 @@ description: >- # used by seo meta and the atom feed
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
 url: ""
 
-github:
-  username: melontree68 # change to your GitHub username
+# github:
+#   username: github_username # change to your GitHub username
 
 # twitter:
 #   username: twitter_username # change to your Twitter username
@@ -35,13 +35,13 @@ social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
   name: Zhijie Chen
-  email: zhijie.chen@sjtu.edu.cn # change to your email address
+  # email: example@domain.com # change to your email address
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
     # The first element serves as the copyright owner's link
-    - https://github.com/melonTree68 # change to your GitHub homepage
     # Uncomment below to add more social links
     # - https://twitter.com/username # change to your Twitter homepage
+    # - https://github.com/username # change to your GitHub homepage
     # - https://www.facebook.com/username
     # - https://www.linkedin.com/in/username
 
@@ -226,6 +226,9 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
+  - .agents
+  - cli
+  - AGENTS.md
 
 jekyll-archives:
   enabled: [categories, tags]
